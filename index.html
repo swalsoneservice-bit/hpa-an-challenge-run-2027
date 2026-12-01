@@ -7,6 +7,22 @@
 <meta name="description" content="Official race results and finisher certificates for Hpa-An Challenge Run 2027.">
 <title>HPA-AN CHALLENGE RUN 2027 | Official Results</title>
 <style>
+
+/* HPA-AN sunrise: soft dawn glow, shimmering rays and a gently blinking sun */
+.hero{background:linear-gradient(115deg,#101a35 0%,#203454 48%,#344663 100%)}
+.hero:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(110deg,transparent 24%,#ff9b7330 47%,#ffd58b22 55%,transparent 76%);background-size:220% 100%;animation:dawnSweep 9s ease-in-out infinite}
+.sunrise-scene{position:absolute;z-index:0;top:6px;left:50%;width:min(560px,72vw);height:360px;transform:translateX(-50%);pointer-events:none;opacity:.82}
+.sunrise-rays{position:absolute;inset:8px 0 0;border-radius:50%;background:repeating-conic-gradient(from -8deg at 50% 56%,#ffd98b00 0deg 7deg,#ffd98b45 8deg 9deg,#ff9b7430 10deg 11deg,#ffd98b00 12deg 18deg);-webkit-mask-image:radial-gradient(ellipse at 50% 56%,transparent 0 18%,#000 34%,transparent 73%);mask-image:radial-gradient(ellipse at 50% 56%,transparent 0 18%,#000 34%,transparent 73%);animation:rayTurn 70s linear infinite}
+.sunrise-halo{position:absolute;left:50%;top:75px;width:300px;height:250px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse,#ffdf9b55 0%,#ff9c8050 27%,#ff8a9e20 54%,transparent 74%);filter:blur(13px);animation:haloPulse 3.8s ease-in-out infinite}
+.sunrise-orb{position:absolute;left:50%;top:112px;width:116px;height:116px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 38% 32%,#fff8d9 0%,#ffe5a0 22%,#ffb47f 58%,#ff8b9e 100%);box-shadow:0 0 24px #ffd38c99,0 0 68px #ff9c8a88,0 0 130px #ff9c8a44;animation:sunBlink 3.4s ease-in-out infinite}
+.sunrise-orb:after{content:"";position:absolute;inset:-17px;border-radius:50%;border:1px solid #ffe0a077;box-shadow:0 0 28px #ffd38c66}
+.hero .wrap{position:relative;z-index:2}
+@keyframes sunBlink{0%,100%{opacity:.78;filter:brightness(.96);box-shadow:0 0 20px #ffd38c77,0 0 58px #ff9c8a66,0 0 110px #ff9c8a33}50%{opacity:1;filter:brightness(1.22);box-shadow:0 0 34px #fff0bbaa,0 0 88px #ffad8baa,0 0 155px #ff9c8a66}}
+@keyframes haloPulse{0%,100%{opacity:.55;transform:translateX(-50%) scale(.92)}50%{opacity:1;transform:translateX(-50%) scale(1.12)}}
+@keyframes rayTurn{to{transform:rotate(360deg)}}
+@keyframes dawnSweep{0%,100%{background-position:100% 0;opacity:.35}50%{background-position:0 0;opacity:.8}}
+@media(max-width:780px){.sunrise-scene{top:4px;width:96vw;height:270px;opacity:.64}.sunrise-orb{top:78px;width:86px;height:86px}.sunrise-halo{top:50px;width:230px;height:190px}}
+@media(prefers-reduced-motion:reduce){.sunrise-rays,.sunrise-halo,.sunrise-orb,.hero:after{animation:none!important}}
 :root{--navy:#101b35;--navy2:#182b4d;--cyan:#35c9e8;--coral:#ff8b9e;--orange:#ff9a64;--gold:#f4d36c;--ink:#17233c;--muted:#6e7890;--paper:#f4f6fb;--white:#fff;--line:#e4e8f0;--shadow:0 18px 55px #08142b20}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
 button,input,select{font:inherit}.wrap{width:min(1180px,calc(100% - 36px));margin:auto}
@@ -80,6 +96,7 @@ footer{background:#101b35;color:#b8c5d9;padding:28px 0;font-size:12px;text-align
 </head>
 <body>
 <header class="hero">
+<div class="sunrise-scene" aria-hidden="true"><div class="sunrise-rays"></div><div class="sunrise-halo"></div><div class="sunrise-orb"></div></div>
 <svg class="landscape" viewBox="0 0 1440 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
 <defs><linearGradient id="mountain" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#8aa6c1"/><stop offset="1" stop-color="#233b5c"/></linearGradient></defs>
 <path d="M0 340 Q70 310 120 210 Q150 150 195 170 Q230 90 285 160 Q330 220 375 285 Q430 245 475 205 Q520 140 575 185 Q630 235 690 285 Q760 210 825 190 Q875 90 930 170 Q980 230 1030 260 Q1080 220 1135 150 Q1180 80 1230 160 Q1300 235 1440 270 L1440 500 L0 500Z" fill="url(#mountain)"/>
