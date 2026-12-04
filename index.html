@@ -92,6 +92,14 @@ footer{background:#101b35;color:#b8c5d9;padding:28px 0;font-size:12px;text-align
 @media(max-width:780px){.hero{min-height:auto}.hero-content{grid-template-columns:1fr;padding:24px 0 52px;gap:28px}.hero-art{max-width:600px}.medal-shot{right:-7px;bottom:-18px}.intro{display:block}.stats{gap:8px}.stat{padding:14px}.stat strong{font-size:24px}.controls{grid-template-columns:1fr}.filters{justify-content:flex-start}.top-grid{grid-template-columns:1fr}}
 @media(max-width:520px){.wrap{width:min(100% - 24px,1180px)}.topbar{padding:17px 0}.hero-content{padding-top:20px}.hero-sub{font-size:14px}.stats{grid-template-columns:repeat(3,1fr)}.stat small{font-size:9px}.stat strong{font-size:21px}.panel{border-radius:15px}.controls{padding:13px}.certificate{padding:28px 22px 22px;min-height:0;outline-offset:-12px}.certificate:before{inset:10px}.cert-details{grid-template-columns:repeat(2,1fr);margin:17px 0}.cert-footer{align-items:center}.cert-sign{width:105px}.cert-seal{width:70px;height:70px;flex-basis:70px}.modal{padding:9px}.modal-inner{padding:10px}}
 @media print{@page{size:A4 landscape;margin:8mm}body{background:#fff!important}.modal{position:static;display:block!important;background:#fff;padding:0;overflow:visible}.modal-inner{width:100%;margin:0;padding:0;box-shadow:none}.modal-head,.printbar{display:none!important}.certificate{min-height:0;height:180mm;padding:28px 40px;print-color-adjust:exact;-webkit-print-color-adjust:exact}.certificate:before{inset:12px}.cert-event{font-size:36px}.cert-name{font-size:38px}.cert-details{margin:18px 0}.cert-detail{padding:8px}.cert-footer{margin-top:14px}}
+
+/* Floating event music player */
+.music-player{position:fixed;right:18px;bottom:18px;z-index:30;display:flex;align-items:center;gap:10px;padding:10px 13px;border:1px solid #ffffff55;border-radius:18px;background:linear-gradient(120deg,#101b35ee,#24466bee);color:#fff;box-shadow:0 12px 35px #07152c55;backdrop-filter:blur(12px)}
+.music-toggle{border:0;border-radius:50%;width:39px;height:39px;background:linear-gradient(135deg,#f4d36c,#ff9a64);color:#182744;font-weight:950;cursor:pointer}
+.music-meta{display:flex;flex-direction:column;gap:4px;min-width:105px}.music-meta b{font-size:11px;letter-spacing:.5px}.music-meta small{font-size:10px;color:#d5e0f0}
+.music-volume{width:76px;accent-color:#f4d36c}
+@media(max-width:520px){.music-player{right:10px;bottom:10px;padding:8px 10px;gap:7px}.music-meta{min-width:88px}.music-volume{width:58px}}
+
 </style>
 </head>
 <body>
@@ -218,4 +226,42 @@ $('resultsBody').addEventListener('click',e=>{const b=e.target.closest('[data-ce
 $('closeCert').addEventListener('click',closeCertificate);$('closeCert2').addEventListener('click',closeCertificate);$('certModal').addEventListener('click',e=>{if(e.target===$('certModal'))closeCertificate()});$('printCert').addEventListener('click',()=>window.print());document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCertificate()});
 loadResults();
 </script>
+
+<div class="music-player" aria-label="Event background music">
+  <button class="music-toggle" id="musicToggle" type="button" aria-label="Play music">▶</button>
+  <div class="music-meta"><b>HPA-AN RACE MUSIC</b><small id="musicStatus">Tap to play</small></div>
+  <input class="music-volume" id="musicVolume" type="range" min="0" max="1" step="0.05" value="0.35" aria-label="Music volume">
+</div>
+<audio id="raceMusic" src="assets/karen-don-music.mp3" autoplay loop preload="auto"></audio>
+<script>
+(() => {
+  const audio = document.getElementById('raceMusic');
+  const toggle = document.getElementById('musicToggle');
+  const status = document.getElementById('musicStatus');
+  const volume = document.getElementById('musicVolume');
+  if (!audio || !toggle || !status || !volume) return;
+  audio.volume = Number(volume.value);
+  const paint = (playing) => {
+    toggle.textContent = playing ? 'Ⅱ' : '▶';
+    toggle.setAttribute('aria-label', playing ? 'Pause music' : 'Play music');
+    status.textContent = playing ? 'Now playing' : 'Tap to play';
+  };
+  const attemptAutoplay = async () => {
+    try { await audio.play(); paint(true); }
+    catch (_) { paint(false); status.textContent = 'Tap ▶ to start music'; }
+  };
+  toggle.addEventListener('click', async () => {
+    if (audio.paused) {
+      try { await audio.play(); paint(true); }
+      catch (_) { paint(false); status.textContent = 'Unable to play audio'; }
+    } else { audio.pause(); paint(false); }
+  });
+  volume.addEventListener('input', () => { audio.volume = Number(volume.value); });
+  audio.addEventListener('play', () => paint(true));
+  audio.addEventListener('pause', () => paint(false));
+  audio.addEventListener('error', () => { paint(false); status.textContent = 'Music file unavailable'; });
+  attemptAutoplay();
+})();
+</script>
+
 </body></html>
